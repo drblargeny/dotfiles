@@ -53,3 +53,14 @@ This installation command assumes that the XDG_CONFIG_HOME is defined, and you'r
 ```shell
 cp $env:XDG_CONFIG_HOME\powershell\vscode_profile_shim.ps1 $PROFILE.CurrentUserCurrentHost
 ```
+
+## Adding Claude CLI to the PATH
+
+When Claude CLI is installed, it should installed to the XDG PATH location by default (`~/.local/bin`).  However, Claude CLI is included in other Claude products and doesn't need to be installed more than once.
+
+The [claude_path.ps1](claude_path.ps1) script can be sourced from the `Microsoft.VSCode_profile.ps1` file to detect and add alternative Claude CLI paths to the PATH.
+
+```shell
+# Include alternative Claude paths
+. (Join-Path $PSScriptRoot claude_path.ps1)
+```
