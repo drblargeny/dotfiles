@@ -36,16 +36,16 @@ function prompt {
 }
 function preprompt {
     $date = $PSStyle.Foreground.Cyan + ([DateTime]::Now).toString("s")
-    $history = @(Get-History)
-    $historySize = $PSStyle.Foreground.Green + ($history.Count + 1)
-    $lastId = if ($history.Count -gt 0) {
-        $history[$history.Count - 1].Id + 1
+    $history = @(Get-History -Count 1)
+    if ($history) {
+        $lastId = $history.Id
     } else {
-        1
+        $lastId = 0
     }
-    $lastId = $PSStyle.Foreground.Yellow + $lastId
+    $sessionHistorySize = $PSStyle.Foreground.Green + ($lastId + 1)
+    $totalHistorySize = $PSStyle.Foreground.Yellow + ([Microsoft.PowerShell.PSConsoleReadLine]::GetHistoryItems().Length)
     $suffix = $PSStyle.Foreground.Magenta + ">>>" + $PSStyle.Reset
-    "${date} ${historySize} ${lastId} ${suffix}"
+    "${date} ${sessionHistorySize} ${totalHistorySize} ${suffix}"
 }
 
 # Override PSConsoleHostReadLine to provide functionality similar to bash PS0
