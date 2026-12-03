@@ -68,12 +68,44 @@ if ($PSVersionTable.PSVersion -lt [version]'7.2.0') {
     # define escape char since "`e" may not be supported
     $esc = [char]0x1b
     $PSStyle = [pscustomobject]@{
+        Dim = "${esc}[2m"
+        Italic = "${esc}[3m"
+        Reset = "${esc}[0m"
         Foreground = @{
-            Magenta = "${esc}[35m"
+            Black = "${esc}[30m"
+            Blue = "${esc}[34m"
+            BrightBlack = "${esc}[90m"
+            BrightBlue = "${esc}[94m"
+            BrightCyan = "${esc}[96m"
+            BrightGreen = "${esc}[92m"
+            BrightMagenta = "${esc}[95m"
+            BrightRed = "${esc}[91m"
+            BrightWhite = "${esc}[97m"
             BrightYellow = "${esc}[93m"
+            Cyan = "${esc}[36m"
+            Green = "${esc}[32m"
+            Magenta = "${esc}[35m"
+            Red = "${esc}[31m"
+            White = "${esc}[37m"
+            Yellow = "${esc}[33m"
         }
         Background = @{
+            Black = "${esc}[40m"
             BrightBlack = "${esc}[100m"
+            White = "${esc}[47m"
+            BrightWhite = "${esc}[107m"
+            Red = "${esc}[41m"
+            BrightRed = "${esc}[101m"
+            Magenta = "${esc}[45m"
+            BrightMagenta = "${esc}[105m"
+            Blue = "${esc}[44m"
+            BrightBlue = "${esc}[104m"
+            Cyan = "${esc}[46m"
+            BrightCyan = "${esc}[106m"
+            Green = "${esc}[42m"
+            BrightGreen = "${esc}[102m"
+            Yellow = "${esc}[43m"
+            BrightYellow = "${esc}103m"
         }
     }
 }
