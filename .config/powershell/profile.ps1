@@ -7,7 +7,7 @@ if (!(Test-Path HKCR:) -and (Get-PSProvider Registry -ErrorAction Ignore)) {
 
 ## Customize the prompt
 function prompt {
-    if ([OperatingSystem]::isWindows()) {
+    if ($true -eq $isWindows) {
       $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
       $principal = [Security.Principal.WindowsPrincipal] $identity
       $adminRole = [Security.Principal.WindowsBuiltInRole]::Administrator
