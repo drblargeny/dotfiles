@@ -5,16 +5,17 @@ if (!(Test-Path HKCR:) -and (Get-PSProvider Registry -ErrorAction Ignore)) {
     $null = New-PSDrive -Name HKU -PSProvider Registry -Root HKEY_USERS
 }
 
+# Cache if the user is running as an admin in $isAdminRole
+if ($true -eq $isWindows) {
+  $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+  $principal = [Security.Principal.WindowsPrincipal] $identity
+  $adminRole = [Security.Principal.WindowsBuiltInRole]::Administrator
+  $isAdminRole = $principal.IsInRole($adminRole)
+} else {
+  $isAdminRole = (id -u) -eq 0
+}
 ## Customize the prompt
 function prompt {
-    if ($true -eq $isWindows) {
-      $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
-      $principal = [Security.Principal.WindowsPrincipal] $identity
-      $adminRole = [Security.Principal.WindowsBuiltInRole]::Administrator
-      $isAdminRole = $principal.IsInRole($adminRole)
-    } else {
-      $isAdminRole = (id -u) -eq 0
-    }
     $prefix = $PSStyle.Foreground.BrightBlue + ([DateTime]::Now).toString("s")
     if (Test-Path Variable:/PSDebugContext) { 
         $prefix = "[DBG]: ${prefix}"
