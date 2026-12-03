@@ -106,7 +106,7 @@ if ($PSVersionTable.PSVersion -lt [version]'7.2.0') {
             Green = "${esc}[42m"
             BrightGreen = "${esc}[102m"
             Yellow = "${esc}[43m"
-            BrightYellow = "${esc}103m"
+            BrightYellow = "${esc}[103m"
         }
     }
 }
