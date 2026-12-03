@@ -168,10 +168,8 @@ $PSDefaultParameterValues['*:Encoding'] = 'utf8'
 # Load the Add-PathEntry function
 . (Join-Path $PSScriptRoot Add-PathEntry.ps1)
 
-# Add PS profile scripts (~/.config/my-scripts) to PATH
-# From: https://stackoverflow.com/questions/1011243/where-to-put-powershell-scripts
-$PSProfileRoot = (Split-Path -Parent $MyInvocation.MyCommand.Path)
-Add-PathEntry(Join-Path $PSProfileRoot my-scripts)
+# Add PS profile scripts to PATH
+Add-PathEntry(Join-Path $PSScriptRoot my-scripts)
 
 # Add ~/.local/bin utilities to PATH
 Add-PathEntry(Join-Path $HOME .local bin)
