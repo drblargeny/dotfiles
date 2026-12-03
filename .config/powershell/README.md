@@ -43,3 +43,13 @@ Use these commands to install the feature:
 cp $env:XDG_CONFIG_HOME\powershell\xdg_profile_shim.ps1 $PROFILE.CurrentUserAllHosts
 cp $env:XDG_CONFIG_HOME\powershell\xdg_profile_shim.ps1 $PROFILE.CurrentUserCurrentHost
 ```
+
+## VSCode Profile Shim
+
+Including vscode_profile_shim.ps1 in a Windows PowerShell \$PROFILE.CurrentUserCurrentHost location configures PowerShell to source the corresponding Microsoft.PowerShell_profile.ps1 profile.
+
+This installation command assumes that the XDG_CONFIG_HOME is defined, and you're running PowerShell within VSCode:
+
+```shell
+cp $env:XDG_CONFIG_HOME\powershell\vscode_profile_shim.ps1 $PROFILE.CurrentUserCurrentHost
+```
