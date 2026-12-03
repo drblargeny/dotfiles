@@ -64,7 +64,7 @@ function PSConsoleHostReadLine {
 ## Create $PSStyle if running on a version older than 7.2
 ## - Add other ANSI color definitions as needed
 
-if ($PSVersionTable.PSVersion.ToString() -lt '7.2.0') {
+if ($PSVersionTable.PSVersion -lt [version]'7.2.0') {
     # define escape char since "`e" may not be supported
     $esc = [char]0x1b
     $PSStyle = [pscustomobject]@{
