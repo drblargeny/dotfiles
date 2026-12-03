@@ -148,14 +148,16 @@ Set-PSReadLineKeyHandler -Chord 'Ctrl+f' -Function ForwardWord
 Set-PSReadLineKeyHandler -Chord 'Enter' -Function ValidateAndAcceptLine
 
 ## Add argument completer for the dotnet CLI tool
-$scriptblock = {
-    param($wordToComplete, $commandAst, $cursorPosition)
-    dotnet complete --position $cursorPosition $commandAst.ToString() |
-        ForEach-Object {
-            [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
-        }
+if (Get-Command -ErrorAction Ignore dotnet) {
+    $scriptblock = {
+        param($wordToComplete, $commandAst, $cursorPosition)
+        dotnet complete --position $cursorPosition $commandAst.ToString() |
+            ForEach-Object {
+                [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
+            }
+    }
+    Register-ArgumentCompleter -Native -CommandName dotnet -ScriptBlock $scriptblock
 }
-Register-ArgumentCompleter -Native -CommandName dotnet -ScriptBlock $scriptblock
 
 # Change to UTF-8 (with BOM in PowerShell 5.1, without BOM in 6+)
 # For Out-File, >, and >>
