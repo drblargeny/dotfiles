@@ -160,16 +160,19 @@ Register-ArgumentCompleter -Native -CommandName dotnet -ScriptBlock $scriptblock
 # For Out-File, >, and >>
 $PSDefaultParameterValues['Out-File:Encoding'] = 'utf8' 
 # For all cmdlets
-$PSDefaultParameterValues['*:Encoding'] = 'utf8' 
+$PSDefaultParameterValues['*:Encoding'] = 'utf8'
+
+# Load the Add-PathEntry function
+. (Join-Path $PSScriptRoot Add-PathEntry.ps1)
 
 # Add PS profile scripts (~/.config/my-scripts) to PATH
 # From: https://stackoverflow.com/questions/1011243/where-to-put-powershell-scripts
 $PSProfileRoot = (Split-Path -Parent $MyInvocation.MyCommand.Path)
-$env:PATH += "$([IO.Path]::PathSeparator)$(Join-Path $PSProfileRoot my-scripts)"
+Add-PathEntry(Join-Path $PSProfileRoot my-scripts)
 
 # Add ~/.local/bin utilities to PATH
-$env:PATH += "$([IO.Path]::PathSeparator)$(Join-Path $HOME .local bin)"
+Add-PathEntry(Join-Path $HOME .local bin)
 # Include the path from the HOME environment variable, if different
 if ($null -ne $env:HOME -and $env:HOME -ne $HOME){
-    $env:PATH += "$([IO.Path]::PathSeparator)$(Join-Path $env:HOME .local bin)"
+    Add-PathEntry(Join-Path $env:HOME .local bin)
 }
