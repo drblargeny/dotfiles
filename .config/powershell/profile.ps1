@@ -172,8 +172,8 @@ $PSDefaultParameterValues['*:Encoding'] = 'utf8'
 Add-PathEntry(Join-Path $PSScriptRoot my-scripts)
 
 # Add ~/.local/bin utilities to PATH
-Add-PathEntry(Join-Path $HOME .local bin)
+Add-PathEntry(Join-Path (Join-Path $HOME .local) bin)
 # Include the path from the HOME environment variable, if different
 if ($null -ne $env:HOME -and $env:HOME -ne $HOME){
-    Add-PathEntry(Join-Path $env:HOME .local bin)
+    Add-PathEntry(Join-Path (Join-Path  $env:HOME .local) bin)
 }

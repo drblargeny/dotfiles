@@ -12,9 +12,9 @@ function Add-LatestClaudePathEntry($p) {
 
 # Add Claude Desktop's code CLI executable to the PATH
 # User-installed app
-Add-LatestClaudePathEntry(Join-Path $env:APPDATA Claude claude-code * * claude.exe)
+Add-LatestClaudePathEntry(Join-Path (Join-Path (Join-Path (Join-Path (Join-Path $env:APPDATA Claude) claude-code) *) *) claude.exe)
 # Global-installed app
-Add-LatestClaudePathEntry(Join-Path $env:LOCALAPPDATA Claude-Data claude_* claude-code * * claude.exe)
+Add-LatestClaudePathEntry(Join-Path (Join-Path (Join-Path (Join-Path (Join-Path (Join-Path $env:LOCALAPPDATA Claude-Data) claude_*) claude-code) *) *) claude.exe)
 
 # Add VSCode's Claude extension's executable to the PATH
-Add-LatestClaudePathEntry(Join-Path $env:USERPROFILE .vscode extensions anthropic.claude-code* resources native-binary claude.exe)
+Add-LatestClaudePathEntry(Join-Path (Join-Path (Join-Path (Join-Path (Join-Path (Join-Path $env:USERPROFILE .vscode) extensions) anthropic.claude-code*) resources) native-binary) claude.exe)
