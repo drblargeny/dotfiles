@@ -4,9 +4,20 @@
 # Load the Add-PathEntry function
 . (Join-Path $PSScriptRoot Add-PathEntry.ps1)
 
-function Add-LatestClaudePathEntry($p) {
-    if ($(Get-Item -ErrorAction SilentlyContinue $p).Length -gt 0) {
-        Add-PathEntry((Get-Item $p | Sort-Object -Descending { [version]$_.VersionInfo.FileVersion } -Top 1).Directory)
+# Check for older version of PowerShell that doesn't support Sort-Object -Top
+if ($PSVersionTable.PSVersion -lt [version]'6.0.0') {
+    # Support older Windows Powershell
+    function Add-LatestClaudePathEntry($p) {
+        if ($(Get-Item -ErrorAction SilentlyContinue $p).Length -gt 0) {
+            Add-PathEntry((Get-Item $p | Sort-Object -Descending { [version]$_.VersionInfo.FileVersion } | Select-Object -First 1).Directory)
+        }
+    }
+} else {
+    # Support modern Powershell (7+)
+    function Add-LatestClaudePathEntry($p) {
+        if ($(Get-Item -ErrorAction SilentlyContinue $p).Length -gt 0) {
+            Add-PathEntry((Get-Item $p | Sort-Object -Descending { [version]$_.VersionInfo.FileVersion } -Top 1).Directory)
+        }
     }
 }
 
