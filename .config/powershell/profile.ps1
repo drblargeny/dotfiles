@@ -6,7 +6,7 @@ if (!(Test-Path HKCR:) -and (Get-PSProvider Registry -ErrorAction Ignore)) {
 }
 
 # Cache if the user is running as an admin in $isAdminRole
-if ($true -eq $isWindows -or (Get-CimInstance Win32_OperatingSystem)) {
+if ($true -eq $isWindows -or ([Environment]::OSVersion.Platform -match '^Win(CE|32(S|NT|Windows))')) {
   $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
   $principal = [Security.Principal.WindowsPrincipal] $identity
   $adminRole = [Security.Principal.WindowsBuiltInRole]::Administrator
